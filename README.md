@@ -2,7 +2,9 @@
 
 **Turn lectures into flashcards you can check against the recording.**
 
-[![OpenStudy in 10 seconds. Slides follow the recording, a local AI drafts a question, the student checks the source and rates recall for the next review.](docs/openstudy.gif)](docs/openstudy.mp4)
+**[Try the interactive demo](https://dylanduong-work.github.io/OpenStudy/)** · **[Download OpenStudy v0.1.0](https://github.com/dylanduong-work/OpenStudy/releases/download/v0.1.0/OpenStudy-v0.1.0.zip)** · [Release notes](https://github.com/dylanduong-work/OpenStudy/releases/tag/v0.1.0)
+
+[![OpenStudy in 10 seconds. Slides follow the recording, a local AI drafts a question, the student checks the source and rates recall for the next review.](docs/openstudy.gif)](https://dylanduong-work.github.io/OpenStudy/)
 
 [Watch the 39-second walkthrough](docs/openstudy.mp4) · [Desktop](docs/workspace.png) · [Mobile](docs/workspace-mobile.png) · [Tiếng Việt](docs/huong-dan.md) · [MIT license](LICENSE)
 
@@ -14,9 +16,11 @@ Forgot why an answer is right? Click the timestamp on a flashcard to replay the 
 
 OpenStudy runs in your browser with a local Python server. No account, API key or subscription required. The bundled lecture works without downloading AI models.
 
+The [browser demo](https://dylanduong-work.github.io/OpenStudy/) lets you play a 41-second lesson, follow five slides and practice five cards without installing anything. Install the local app for your own files, AI features, saved FSRS schedules and Anki export.
+
 ## Start with the sample lecture
 
-Download and unpack the source. With **Python 3.11 or newer**, open a terminal in the project folder and run
+[Download the ZIP](https://github.com/dylanduong-work/OpenStudy/releases/download/v0.1.0/OpenStudy-v0.1.0.zip) and unpack it. With **Python 3.11 or newer**, open a terminal in the project folder and run
 
 ```sh
 python3 start.py
@@ -108,6 +112,8 @@ Refresh the page, open **Generate deep questions**, choose the lecture language,
 The server binds to the loopback interface. It is designed for a single user on a trusted computer. After setup, studying requires no network connection or API key. Sources, transcripts, schedules and edits are stored unencrypted in `.data/` by default. Set `OPENSTUDY_DATA` to change that location. Treat exported decks and notes as copies of your source material. Deleting a lecture does not remove files you already exported.
 
 ## Development
+
+To preview the standalone demo with the core dependencies installed, run `python scripts/build_site.py` and then `python scripts/check_site.py --serve`. Visit [the local demo](http://127.0.0.1:8000/OpenStudy/). The preview serves only the built sample and supports audio seeking. With Playwright and Google Chrome installed, run `python scripts/check_site.py --channel chrome` to check the build at three viewport sizes.
 
 Activate the project environment with `source .venv/bin/activate` on macOS or Linux, or `.venv\Scripts\activate.bat` in Windows Command Prompt.
 

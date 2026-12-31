@@ -1,4 +1,5 @@
 {
+  "homepage": "https://dylanduong-work.github.io/OpenStudy/",
   "description": "Turn lectures into flashcards you can check against the recording. Sync PDF slides, generate questions with local AI, practice offline with FSRS and export to Anki.",
   "topics": [
     "flashcards", "spaced-repetition", "active-recall", "fsrs", "anki",

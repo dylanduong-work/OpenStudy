@@ -1,5 +1,7 @@
 # Dùng OpenStudy
 
+[Học thử ngay trên trình duyệt](https://dylanduong-work.github.io/OpenStudy/) với bài mẫu dài 41 giây, 5 slide và 5 thẻ. Để nhập bài giảng riêng, dùng AI trên máy, lưu lịch ôn và xuất Anki, hãy [tải OpenStudy v0.1.0](https://github.com/dylanduong-work/OpenStudy/releases/download/v0.1.0/OpenStudy-v0.1.0.zip) và giải nén.
+
 Cài Python 3.11 trở lên. Mở **OpenStudy.command** trên Mac hoặc **OpenStudy.cmd** trên Windows. Trên Linux, mở Terminal trong thư mục dự án và chạy `python3 start.py`. Lần đầu cần mạng để cài thư viện. Đợi trình duyệt mở [thư viện trên máy](http://127.0.0.1:8765). Giữ cửa sổ Terminal mở trong lúc học. Khi muốn dừng, nhấn Control-C trong cửa sổ đó.
 
 ## Thử trong một phút
