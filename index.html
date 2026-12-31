@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Try OpenStudy with an interactive sample lecture. Follow the slides, test your recall and replay the source.">
+  <meta name="theme-color" content="#f8f5ed">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OpenStudy">
+  <meta property="og:title" content="OpenStudy · Interactive demo">
+  <meta property="og:description" content="Follow a lecture, test your recall and replay the source.">
+  <meta property="og:url" content="https://dylanduong-work.github.io/OpenStudy/">
+  <meta property="og:image" content="https://dylanduong-work.github.io/OpenStudy/social-preview.png">
+  <meta property="og:image:alt" content="OpenStudy lecture and flashcards workspace">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://dylanduong-work.github.io/OpenStudy/">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="demo.css">
+  <script src="demo.js" defer></script>
+  <title>OpenStudy · Interactive demo</title>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M8 5.3v13.4l11-6.7z"/></symbol>
+    <symbol id="icon-pause" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14" stroke-width="2.8"/></symbol>
+    <symbol id="icon-left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+    <symbol id="icon-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="icon-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"/></symbol>
+    <symbol id="icon-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.8 6.3.8-4.6 4.5 1.2 6.3-5.6-3.1-5.6 3.1 1.2-6.3L3 9.6l6.3-.8L12 3z"/></symbol>
+    <symbol id="icon-source" viewBox="0 0 24 24"><path d="M4 10v4m4-7v10m4-14v18m4-14v10m4-7v4"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="icon-repeat" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 1 2.6 6.4M3 5v7h7"/></symbol>
+  </svg>
+
+  <header class="top">
+    <div class="frame top-inner">
+      <div class="brand"><img src="mark.svg" alt="" width="36" height="36"><span>OpenStudy</span></div>
+      <nav class="release-links" aria-label="OpenStudy links">
+        <a class="button github-link" href="https://github.com/dylanduong-work/OpenStudy"><svg aria-hidden="true"><use href="#icon-star"/></svg><span>Star on GitHub</span></a>
+        <a class="button primary" href="https://github.com/dylanduong-work/OpenStudy/releases/download/v0.1.0/OpenStudy-v0.1.0.zip"><svg aria-hidden="true"><use href="#icon-download"/></svg>Download v0.1.0</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="frame">
+    <header class="lesson-heading">
+      <div>
+        <h1>How memory works</h1>
+        <p>Follow the lecture, then test your recall with flashcards linked to the recording.</p>
+      </div>
+      <p class="lesson-meta">Sample lesson <span aria-hidden="true">·</span> <span id="lesson-length">41 sec</span></p>
+    </header>
+
+    <section class="player" aria-label="Lecture recording">
+      <audio id="lesson-audio" src="lecture.mp3" preload="metadata"></audio>
+      <button id="play-toggle" class="play-button" type="button" aria-label="Play lecture" disabled>
+        <svg aria-hidden="true"><use id="play-icon" href="#icon-play"/></svg>
+      </button>
+      <div class="player-main">
+        <div class="player-label">
+          <span>Lecture recording</span>
+          <span class="player-time" aria-hidden="true"><span id="elapsed">0:00</span><span class="time-divider"> / </span><span id="duration">0:41</span></span>
+        </div>
+        <div class="seek">
+          <div class="waveform" aria-hidden="true"><span id="wave-progress"></span></div>
+          <input id="audio-seek" type="range" min="0" max="40.8" step="0.01" value="0" aria-label="Recording position" aria-valuetext="0:00 of 0:41" disabled>
+        </div>
+      </div>
+      <p class="player-error" id="audio-error" role="status" hidden></p>
+    </section>
+
+    <p id="load-status" class="load-status" role="status" hidden></p>
+    <noscript><p class="load-status">Enable JavaScript to use the sample lecture and flashcards.</p></noscript>
+
+    <nav class="lesson-jump" aria-label="Lesson sections">
+      <a href="#slides">Slides</a>
+      <a href="#study">Flashcards</a>
+      <a href="#transcript">Transcript</a>
+    </nav>
+
+    <div class="lesson-workspace">
+      <section id="slides" aria-labelledby="slides-heading">
+        <div class="section-heading">
+          <h2 id="slides-heading">Slides</h2>
+          <span id="slide-count" class="count">1 / 5</span>
+        </div>
+        <div class="slide-frame">
+          <img id="slide-image" src="1.png" alt="Encoding. Explain new ideas in your own words." width="1200" height="675">
+          <div class="slide-controls">
+            <button id="slide-prev" class="arrow-button" aria-label="Previous slide" type="button" disabled><svg aria-hidden="true"><use href="#icon-left"/></svg></button>
+            <div id="slide-cues" class="slide-cues" aria-label="Jump to slide"></div>
+            <button id="slide-next" class="arrow-button" aria-label="Next slide" type="button" disabled><svg aria-hidden="true"><use href="#icon-right"/></svg></button>
+          </div>
+        </div>
+      </section>
+
+      <section id="study" aria-labelledby="study-heading">
+        <div class="section-heading">
+          <h2 id="study-heading">Flashcards</h2>
+          <span id="card-count" class="count">1 / 5</span>
+        </div>
+        <div class="practice">
+          <div class="practice-progress" id="practice-progress" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div class="practice-inner">
+            <div id="active-card" class="active-card">
+              <h3 id="card-question" tabindex="-1">How can explaining a new idea in your own words help you encode it?</h3>
+              <div id="card-answer" class="card-answer" tabindex="-1" hidden>
+                <span class="answer-label">Answer</span>
+                <p id="answer-text"></p>
+                <button id="replay-source" class="source-button" type="button" aria-pressed="false"><svg aria-hidden="true"><use href="#icon-source"/></svg><span id="source-label">Replay source</span><span id="source-time" class="source-time"></span></button>
+                <details id="source-excerpt" class="source-excerpt">
+                  <summary>Read excerpt</summary>
+                  <p id="source-text"></p>
+                </details>
+              </div>
+              <div class="card-actions">
+                <button id="reveal-answer" class="button primary" type="button" aria-controls="card-answer" disabled>Show answer <svg aria-hidden="true"><use href="#icon-right"/></svg></button>
+                <div id="rating-area" hidden>
+                  <p id="rating-label">How well did you remember?</p>
+                  <div class="rating-buttons" role="group" aria-labelledby="rating-label">
+                    <button class="button rating" type="button" data-rating="again">Again</button>
+                    <button class="button primary rating" type="button" data-rating="got-it">Got it</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div id="practice-complete" class="practice-complete" hidden>
+              <svg class="complete-check" aria-hidden="true"><use href="#icon-check"/></svg>
+              <h3 id="complete-heading" tabindex="-1">Practice complete</h3>
+              <p id="practice-summary"></p>
+              <button id="restart-practice" class="button primary" type="button"><svg aria-hidden="true"><use href="#icon-repeat"/></svg>Practice again</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <details id="transcript" class="transcript">
+      <summary><span>Lecture transcript</span><svg aria-hidden="true"><use href="#icon-down"/></svg></summary>
+      <ol id="transcript-cues" class="transcript-cues"></ol>
+    </details>
+
+    <footer class="footer">
+      <p>This demo uses a bundled lecture. Import recordings, run local AI and schedule reviews in the desktop app.</p>
+      <a href="https://github.com/dylanduong-work/OpenStudy/releases/tag/v0.1.0">Release notes <svg aria-hidden="true"><use href="#icon-right"/></svg></a>
+    </footer>
+  </main>
+</body>
+</html>

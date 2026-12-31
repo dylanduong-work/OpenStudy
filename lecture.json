@@ -1,0 +1,106 @@
+{
+  "id": "demo",
+  "title": "How memory works",
+  "kind": "audio",
+  "status": "ready",
+  "error": "",
+  "created": "2025-01-01T00:00:00Z",
+  "cardCount": 5,
+  "verifiedCount": 0,
+  "segments": [
+    {
+      "id": "encoding",
+      "start": 0.0,
+      "end": 8.17,
+      "text": "How does a new idea become something you can remember? Start with encoding. When you explain an idea in your own words, you connect it to what you already know."
+    },
+    {
+      "id": "consolidation",
+      "start": 8.17,
+      "end": 16.19,
+      "text": "Then comes consolidation. After you learn something, your brain continues to stabilize the memory. Sleep can help with that process."
+    },
+    {
+      "id": "retrieval",
+      "start": 16.19,
+      "end": 24.65,
+      "text": "Retrieval is bringing an idea back to mind. Close your notes and try to explain it from memory. Then check what you missed."
+    },
+    {
+      "id": "spacing",
+      "start": 24.65,
+      "end": 32.47,
+      "text": "Spacing means spreading practice over time. Try recalling the idea tomorrow, then again a few days later."
+    },
+    {
+      "id": "application",
+      "start": 32.47,
+      "end": 40.8,
+      "text": "To put all this into practice, choose one idea from today's lesson. Explain it out loud now, then set a reminder to recall it tomorrow."
+    }
+  ],
+  "notes": [
+    {
+      "title": "Encode new ideas",
+      "text": "Explain an idea in your own words to connect it with what you already know.",
+      "source": "encoding"
+    },
+    {
+      "title": "Give memories time to consolidate",
+      "text": "The brain continues to stabilize a memory after learning. Sleep can support that process.",
+      "source": "consolidation"
+    },
+    {
+      "title": "Practice retrieval",
+      "text": "Close your notes and explain an idea from memory. Then check for anything you missed.",
+      "source": "retrieval"
+    },
+    {
+      "title": "Space your reviews",
+      "text": "Recall the idea tomorrow and again a few days later.",
+      "source": "spacing"
+    },
+    {
+      "title": "Make a plan for one idea",
+      "text": "Pick one idea, explain it out loud now, and set a reminder to recall it tomorrow.",
+      "source": "application"
+    }
+  ],
+  "cards": [
+    {
+      "id": "card-encoding",
+      "front": "How can explaining a new idea in your own words help you encode it?",
+      "back": "It helps you connect the idea to what you already know.",
+      "source": "encoding",
+      "verified": false
+    },
+    {
+      "id": "card-consolidation",
+      "front": "What happens during memory consolidation, and what can help it?",
+      "back": "The memory stabilizes after learning. Sleep can help with that process.",
+      "source": "consolidation",
+      "verified": false
+    },
+    {
+      "id": "card-retrieval",
+      "front": "How can you practice retrieval using your class notes?",
+      "back": "Close the notes, explain the idea from memory, and reopen the notes to check what you missed.",
+      "source": "retrieval",
+      "verified": false
+    },
+    {
+      "id": "card-spacing",
+      "front": "What review schedule does the lecture suggest for spacing practice?",
+      "back": "Recall the idea tomorrow, then again a few days later.",
+      "source": "spacing",
+      "verified": false
+    },
+    {
+      "id": "card-application",
+      "front": "What two things can you do now to learn one idea from a lesson?",
+      "back": "Explain the idea out loud, then set a reminder to recall it tomorrow.",
+      "source": "application",
+      "verified": false
+    }
+  ]
+}
