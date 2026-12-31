@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ef">
+  <title>OpenStudy</title>
+  <script>
+    {
+      let theme;
+      try { theme = localStorage.getItem('openstudy-theme'); } catch {}
+      document.documentElement.dataset.theme = ['light', 'dark'].includes(theme)
+        ? theme : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+  </script>
+  <link rel="icon" href="/static/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to lecture</a>
+  <aside class="sidebar" id="sidebar" aria-label="Lecture library">
+    <div class="sidebar-top">
+      <a class="brand" href="/" aria-label="OpenStudy home"><img src="/static/mark.svg" width="36" height="36" alt=""><span>OpenStudy<span class="brand-period">.</span></span></a>
+      <button class="icon-button drawer-close" type="button" data-action="close-library" aria-label="Close lecture library"><span data-icon="close"></span></button>
+    </div>
+    <button class="button primary import-button" type="button" data-action="import"><span data-icon="plus"></span> New lecture</button>
+    <div class="library-label"><span>LIBRARY</span><span id="library-count" class="library-count"></span></div>
+    <nav id="lecture-list" class="lecture-list" aria-label="Lectures"></nav>
+    <div class="local-footer"><span class="local-mark" data-icon="shield"></span><div><strong>Local workspace</strong><span>Stored on this device</span></div></div>
+  </aside>
+  <button class="drawer-scrim" type="button" data-action="close-library" aria-label="Close lecture library" tabindex="-1" hidden></button>
+  <div class="shell">
+    <header class="topbar">
+      <button class="icon-button library-toggle" type="button" data-action="open-library" aria-label="Open lecture library" aria-controls="sidebar" aria-expanded="false"><span data-icon="layout"></span></button>
+      <div class="breadcrumb"><button type="button" data-action="open-library">Library</button><span data-icon="chevron-right" aria-hidden="true"></span><span id="breadcrumb-title">OpenStudy</span></div>
+      <div class="top-actions">
+        <button class="button practice-button" type="button" data-action="practice" aria-haspopup="dialog" aria-controls="practice-dialog"><span data-icon="clock"></span><span>Study due</span><span id="practice-count" class="practice-count" aria-hidden="true" hidden></span></button>
+        <div id="top-actions" class="top-actions" hidden>
+          <details class="export-menu" id="export-menu">
+            <summary class="button secondary"><span data-icon="download"></span><span>Export</span><span data-icon="chevron-down"></span></summary>
+            <div class="menu-panel"><a id="export-notes" class="menu-item"><span data-icon="file"></span><span>Notes <small>.md</small></span></a><a id="export-cards" class="menu-item"><span data-icon="cards"></span><span>Source-checked cards <small>.apkg</small></span></a><p id="export-empty">Mark an answer as matching its source to export the card.</p></div>
+          </details>
+          <button class="icon-button delete-button" type="button" data-action="delete" aria-label="Delete lecture" title="Delete lecture"><span data-icon="trash"></span></button>
+        </div>
+        <button class="icon-button" id="theme-toggle" type="button" data-action="toggle-theme" aria-label="Switch to dark theme" title="Switch to dark theme"><span class="theme-icon"></span></button>
+      </div>
+    </header>
+    <main id="main" tabindex="-1" aria-busy="true">
+      <div id="workspace" class="workspace" hidden>
+        <section class="lecture-header" aria-labelledby="lecture-title">
+          <h1 id="lecture-title"></h1>
+          <div class="lecture-meta" id="lecture-meta">
+            <span class="meta-piece lecture-kind"><span id="lecture-kind-icon"></span><span id="lecture-kind"></span></span>
+            <span class="meta-piece recording-duration" hidden></span>
+            <span id="lecture-notes-count" class="meta-piece" hidden></span>
+            <span id="lecture-cards-count" class="meta-piece" hidden></span>
+          </div>
+        </section>
+        <section id="media-player" class="media-player" aria-label="Lecture recording" hidden>
+          <div class="player-top"><div class="player-label"><span data-icon="headphones"></span><span id="recording-label">LECTURE RECORDING</span></div><div class="player-actions"><button id="attach-slides" class="transcript-button" type="button" data-action="attach-slides"><span data-icon="layout"></span><span id="attach-slides-label">Attach slides</span></button><button class="transcript-button" type="button" data-action="transcript"><span data-icon="file"></span> Transcript</button></div></div>
+          <video id="lecture-video" playsinline hidden></video>
+          <div class="player-body">
+            <button id="play-toggle" class="play-button" type="button" data-action="play" aria-label="Play lecture"><span data-icon="play"></span></button>
+            <div class="wave-field">
+              <div class="waveform" id="waveform" aria-hidden="true"></div>
+              <div class="wave-markers" id="wave-markers" aria-hidden="true"></div>
+              <input id="seek" class="seek" type="range" min="0" max="1" value="0" step="0.05" aria-label="Seek recording">
+            </div>
+          </div>
+          <div class="player-bottom"><div class="player-time"><time id="current-time">0:00</time><span>/</span><time id="duration">0:00</time></div><label class="speed-label" title="Playback speed"><span class="sr-only">Playback speed</span><select id="speed"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="1.75">1.75×</option><option value="2">2×</option></select><span data-icon="chevron-down"></span></label></div>
+          <audio id="lecture-audio" preload="metadata"></audio>
+        </section>
+        <nav id="section-nav" class="section-nav" aria-label="Lecture sections" hidden>
+          <a href="#slides-panel" aria-current="location">Slides</a>
+          <a href="#notes-section">Notes</a>
+          <a href="#cards-section">Flashcards</a>
+        </nav>
+        <section id="slides-panel" class="slides-panel" aria-labelledby="slides-title" tabindex="-1" hidden>
+          <header class="section-heading"><span class="section-mark" data-icon="layout"></span><h2 id="slides-title">Slides</h2><span id="slide-count" class="section-meta"></span></header>
+          <div class="slides-workspace">
+            <figure class="slide-preview">
+              <img id="slide-image" decoding="async" alt="">
+              <p id="slide-before" class="slide-before" role="status" hidden></p>
+              <p id="slide-image-error" class="panel-empty" role="status" hidden>OpenStudy could not display this page.</p>
+              <figcaption><span id="slide-page"></span><span id="slide-method"></span><button id="slide-edit" class="button secondary" type="button" data-action="edit-slide"><span data-icon="edit"></span> Edit sync</button><button id="slide-first" class="button secondary" type="button" data-action="first-slide" hidden>Go to page 1</button></figcaption>
+            </figure>
+            <div class="slide-timeline">
+              <h3 class="slide-list-title">Slide timeline</h3>
+              <div id="slide-list" class="slide-list" role="group" aria-label="Jump to a slide"></div>
+            </div>
+          </div>
+        </section>
+        <div id="study-grid" class="study-grid" hidden>
+          <section id="notes-section" class="notes-section" aria-labelledby="notes-title" tabindex="-1">
+            <header class="section-heading"><span class="section-mark" data-icon="notes"></span><h2 id="notes-title">Notes</h2><span id="notes-count" class="section-meta"></span></header>
+            <div id="notes-list" class="notes-list"></div>
+          </section>
+          <section id="cards-section" class="cards-section" aria-labelledby="cards-title" tabindex="-1">
+            <header class="section-heading"><span class="section-mark" data-icon="cards"></span><h2 id="cards-title" tabindex="-1">Flashcards</h2><span id="verified-count" class="section-meta"></span></header>
+            <progress id="review-progress" value="0" max="1" aria-label="Source-checked flashcards" hidden></progress>
+            <div id="card-panel" class="card-panel"></div>
+            <div class="question-tools"><button class="button secondary" id="questions-button" type="button" data-action="questions"><span data-icon="spark"></span> Generate deep questions</button><p id="questions-progress" class="question-progress" role="status" hidden></p></div>
+          </section>
+        </div>
+      </div>
+      <div id="workspace-state" class="workspace-state" role="status"><span class="spinner"></span><p>Opening your library…</p></div>
+    </main>
+  </div>
+
+  <dialog id="import-dialog" aria-labelledby="import-title">
+    <form id="import-form" class="dialog-content">
+      <header class="dialog-heading"><div><h2 id="import-title">New lecture</h2><p>Bring in a source to create your study materials.</p></div><button class="icon-button" type="button" data-action="close-dialog" aria-label="Close"><span data-icon="close"></span></button></header>
+      <label class="field">Lecture title <span class="optional">Optional</span><input id="import-name" name="title" type="text" placeholder="e.g. Introduction to cognitive science" maxlength="200"></label>
+      <div class="import-tabs" aria-label="Import method"><button type="button" data-action="file-tab" aria-pressed="true"><span data-icon="upload"></span> Upload file</button><button type="button" data-action="text-tab" aria-pressed="false"><span data-icon="file"></span> Paste text</button></div>
+      <label id="file-panel" class="drop-field"><span class="drop-icon" data-icon="upload"></span><strong id="file-name">Choose a file or drag it here</strong><span id="supported-files">PDF, TXT, audio, or video</span><input id="import-file" name="file" type="file" accept=".pdf,.txt,.md,.markdown,.srt,.vtt,.aac,.aif,.aiff,.flac,.m4a,.m4b,.mp3,.ogg,.opus,.wav,.wma,.avi,.m4v,.mkv,.mov,.mp4,.mpeg,.mpg,.webm,.wmv,audio/*,video/*"></label>
+      <p id="speech-setup" class="question-setup" hidden>To add speech support, stop OpenStudy and restart it from the OpenStudy folder with <code>python3 start.py --speech</code> (<code>py start.py --speech</code> on Windows).</p>
+      <label id="import-slides-field" class="field" hidden>Slides PDF <span class="optional">Optional</span><input id="import-slides" name="slides" type="file" accept=".pdf,application/pdf"></label>
+      <label id="text-panel" class="field" hidden>Lecture text<textarea id="import-text" name="text" rows="6" placeholder="Paste your lecture or transcript…"></textarea></label>
+      <p id="import-error" class="form-error" role="alert" hidden></p>
+      <footer class="dialog-actions"><button class="button secondary" type="button" data-action="close-dialog">Cancel</button><button class="button primary" id="import-submit" type="submit"><span data-icon="plus"></span> Create lecture</button></footer>
+    </form>
+  </dialog>
+  <dialog id="delete-dialog" aria-labelledby="delete-title">
+    <div class="dialog-content"><header class="dialog-heading"><div><h2 id="delete-title">Delete lecture?</h2><p id="delete-description"></p></div><button class="icon-button" type="button" data-action="close-dialog" aria-label="Close"><span data-icon="close"></span></button></header><p id="delete-error" class="form-error" role="alert" hidden></p><footer class="dialog-actions"><button class="button secondary" type="button" data-action="close-dialog" autofocus>Cancel</button><button class="button primary" id="delete-confirm" type="button" data-action="confirm-delete"><span data-icon="trash"></span> Delete lecture</button></footer></div>
+  </dialog>
+  <dialog id="edit-dialog" aria-labelledby="edit-title">
+    <form class="dialog-content" id="edit-form"><header class="dialog-heading"><div><h2 id="edit-title">Edit flashcard</h2><p id="edit-hint">Check the answer against its source after editing.</p></div><button class="icon-button" type="button" data-action="close-dialog" aria-label="Close"><span data-icon="close"></span></button></header><label class="field">Question<textarea id="edit-front" rows="3" maxlength="4000" required></textarea></label><label class="field">Answer<textarea id="edit-back" rows="5" maxlength="4000" required></textarea></label><p id="edit-error" class="form-error" role="alert" hidden></p><footer class="dialog-actions"><button class="button secondary" type="button" data-action="close-dialog">Cancel</button><button class="button primary" id="edit-save" type="submit">Save flashcard</button></footer></form>
+  </dialog>
+  <dialog id="source-dialog" class="source-dialog" aria-labelledby="source-title">
+    <div class="dialog-content"><header class="dialog-heading"><div><h2 id="source-title">Source</h2><p id="source-description"></p></div><button class="icon-button" type="button" data-action="close-dialog" aria-label="Close"><span data-icon="close"></span></button></header><div id="source-content" class="source-content"></div></div>
+  </dialog>
+  <dialog id="practice-dialog" class="practice-dialog" aria-labelledby="practice-title" aria-describedby="practice-description">
+    <div class="dialog-content practice-content">
+      <header class="dialog-heading">
+        <div>
+          <h2 id="practice-title">Study due cards</h2>
+          <p id="practice-description">Rate your recall of source-checked cards. FSRS schedules your next review.</p>
+        </div>
+        <button class="icon-button" type="button" id="practice-close" data-action="close-dialog" aria-label="Close study session"><span data-icon="close"></span></button>
+      </header>
+      <p id="practice-status" class="practice-status" role="status"><span id="practice-status-full"></span><span id="practice-status-compact"></span></p>
+      <section id="practice-card" class="practice-card" aria-labelledby="practice-lecture" tabindex="0" hidden>
+        <div class="practice-card-body">
+          <p id="practice-lecture" class="practice-lecture"></p>
+          <p class="card-side">QUESTION</p>
+          <p id="practice-front" class="practice-front" tabindex="-1"></p>
+          <div id="practice-answer" class="practice-answer" hidden>
+            <p class="card-side">ANSWER</p>
+            <p id="practice-back" class="practice-back" tabindex="-1" hidden></p>
+          </div>
+        </div>
+        <div id="practice-source" class="practice-source" hidden>
+          <span class="evidence-label"><span data-icon="link"></span> SOURCE</span>
+          <blockquote id="practice-quote" class="evidence-quote"></blockquote>
+          <button class="button secondary" type="button" data-action="practice-evidence"><span data-icon="file"></span> Open source excerpt</button>
+        </div>
+      </section>
+      <div id="practice-empty" class="practice-empty" hidden>
+        <span class="section-mark" id="practice-empty-mark"></span>
+        <h3 id="practice-empty-title" tabindex="-1"></h3>
+        <p id="practice-empty-description"></p>
+        <button class="button primary" id="practice-check" type="button" data-action="check-practice-cards" hidden></button>
+      </div>
+      <button class="button primary" id="practice-reveal" type="button" data-action="reveal-practice" hidden>Show answer</button>
+      <div id="practice-ratings" class="practice-ratings" role="group" aria-labelledby="practice-rating-label" hidden>
+        <p id="practice-rating-label">How well did you remember?</p>
+        <div class="practice-rating-buttons">
+          <button class="button secondary" type="button" data-action="rate-practice" data-rating="1">Again<span>Missed it</span></button>
+          <button class="button secondary" type="button" data-action="rate-practice" data-rating="2">Hard<span>Barely recalled</span></button>
+          <button class="button secondary" type="button" data-action="rate-practice" data-rating="3">Good<span>Recalled it</span></button>
+          <button class="button secondary" type="button" data-action="rate-practice" data-rating="4">Easy<span>Knew it quickly</span></button>
+        </div>
+      </div>
+      <p id="practice-error" class="form-error" role="alert" hidden></p>
+      <button class="button secondary" id="practice-retry" type="button" data-action="retry-practice" hidden>Refresh study queue</button>
+      <p id="practice-next" class="practice-next" role="status" hidden></p>
+    </div>
+  </dialog>
+  <dialog id="slides-dialog" aria-labelledby="slides-dialog-title">
+    <form id="slides-form" class="dialog-content">
+      <header class="dialog-heading"><div><h2 id="slides-dialog-title">Attach slides</h2><p id="slides-dialog-description"></p></div><button class="icon-button" type="button" data-action="close-dialog" aria-label="Close"><span data-icon="close"></span></button></header>
+      <label class="field">Slides PDF<input id="slides-file" type="file" accept=".pdf,application/pdf" required></label>
+      <p id="slides-error" class="form-error" role="alert" hidden></p>
+      <footer class="dialog-actions"><button class="button secondary" type="button" data-action="close-dialog">Cancel</button><button class="button primary" id="slides-submit" type="submit">Attach slides</button></footer>
+    </form>
+  </dialog>
+  <dialog id="slide-time-dialog" aria-labelledby="slide-time-title">
+    <form id="slide-time-form" class="dialog-content">
+      <header class="dialog-heading"><div><h2 id="slide-time-title">Edit slide sync</h2><p id="slide-time-description"></p></div><button class="icon-button" type="button" data-action="close-dialog" aria-label="Close"><span data-icon="close"></span></button></header>
+      <label class="field">Start time in seconds<input id="slide-start" type="number" min="0" step="any" required></label>
+      <button class="button secondary" type="button" data-action="use-playhead">Use current recording time</button>
+      <p id="slide-time-error" class="form-error" role="alert" hidden></p>
+      <footer class="dialog-actions"><button class="button secondary" type="button" data-action="close-dialog">Cancel</button><button class="button primary" id="slide-time-submit" type="submit">Save time</button></footer>
+    </form>
+  </dialog>
+  <dialog id="questions-dialog" aria-labelledby="questions-title">
+    <form id="questions-form" class="dialog-content">
+      <header class="dialog-heading"><div><h2 id="questions-title">Generate deep questions</h2><p>Practice applying, comparing, and explaining the ideas in this lecture. Each question includes an excerpt for checking the answer.</p></div><button class="icon-button" type="button" data-action="close-dialog" aria-label="Close"><span data-icon="close"></span></button></header>
+      <p id="questions-setup" class="question-setup" hidden>To add the local question model, stop OpenStudy and restart it from the OpenStudy folder with <code>python3 start.py --questions</code> (<code>py start.py --questions</code> on Windows).</p>
+      <div class="question-settings" id="question-settings">
+        <label class="field">Language<select id="questions-language"><option value="auto">Match lecture</option><option value="en">English</option><option value="vi">Tiếng Việt</option></select></label>
+        <label class="field">Number of questions<select id="questions-count"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label>
+      </div>
+      <p id="questions-error" class="form-error" role="alert" hidden></p>
+      <footer class="dialog-actions"><button class="button secondary" type="button" data-action="close-dialog">Close</button><button class="button primary" id="questions-submit" type="submit"><span data-icon="spark"></span> Generate</button></footer>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <div id="source-check-status" class="sr-only" role="status"></div>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "description": "Turn lectures into flashcards you can check against the recording. Sync PDF slides, generate questions with local AI, practice offline with FSRS and export to Anki.",
+  "topics": [
+    "flashcards", "spaced-repetition", "active-recall", "fsrs", "anki",
+    "lecture-notes", "pdf", "transcription", "whisper", "local-ai",
+    "qwen", "offline-first", "study-tool", "education", "python"
+  ],
+  "socialPreview": "docs/social-preview.png"
+}

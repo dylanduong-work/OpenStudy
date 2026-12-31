@@ -1,0 +1,4 @@
+-r requirements.txt
+faster-whisper>=1.2,<2
+# Keep the audio frame API compatible with faster-whisper 1.2.
+av==16.1.0
